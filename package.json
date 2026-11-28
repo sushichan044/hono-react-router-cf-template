@@ -10,16 +10,16 @@
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
-    "@better-auth/drizzle-adapter": "1.7.10",
+    "@better-auth/drizzle-adapter": "1.7.28",
     "@libsql/client": "0.18.0",
-    "better-auth": "1.7.10",
-    "drizzle-orm": "1.0.0-rc.5-5935859",
-    "hono": "4.13.13",
+    "better-auth": "1.7.28",
+    "drizzle-orm": "1.0.0-rc.6",
+    "hono": "4.13.21",
     "hono-rate-limiter": "0.5.4",
-    "isbot": "5.2.2",
+    "isbot": "5.2.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-router": "8.4.0"
+    "react-router": "8.5.3"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.64.0",
