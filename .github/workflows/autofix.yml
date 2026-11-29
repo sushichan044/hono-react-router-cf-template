@@ -29,6 +29,8 @@ jobs:
 
       - uses: ./.github/actions/setup-env
 
-      - run: vp run check:fix
+      - run: vp run generate
+
+      - run: vp check --fix
 
       - uses: autofix-ci/action@c5b2d67aa2274e7b5a18224e8171550871fc7e4a # v1.3.4

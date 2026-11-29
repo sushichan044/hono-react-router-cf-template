@@ -31,6 +31,8 @@ jobs:
 
       - uses: ./.github/actions/setup-env
 
+      - run: vp run generate
+
       - run: vp check
 
       - run: vp test
