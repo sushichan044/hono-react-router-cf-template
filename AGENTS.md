@@ -48,5 +48,5 @@ We passing values from Hono to React Router loader/actions via React Router's co
 - Use `test.extend` for lifecycle.
   - `onCleanup` is useful.
 - Use table tests if suitable.
-- Use `https://github.com/privatenumber/fs-fixture/tree/master/skills/fs-fixture` for tests needs file setup.
+- Use `fs-fixture` for tests needs file setup.
 - Use `.node.test.{ts,tsx}` for node runtime tests like testing logic, and use `.browser.test.{ts,tsx}` for browser runtime tests like testing React components.

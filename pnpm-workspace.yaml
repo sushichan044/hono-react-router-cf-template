@@ -61,3 +61,5 @@ peerDependencyRules:
 permissions:
   drizzle-kit:
     skills: true
+  fs-fixture:
+    skills: true
