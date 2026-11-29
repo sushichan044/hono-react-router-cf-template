@@ -28,13 +28,6 @@ export default defineConfig((env) => ({
   },
 
   lint: {
-    env: {
-      browser: true,
-      es2026: true,
-      node: true,
-      worker: true,
-    },
-
     ignorePatterns: [
       ".agents/skills/**",
 
@@ -92,6 +85,28 @@ export default defineConfig((env) => ({
       "vite-plus/prefer-vite-plus-imports": "error",
     },
     overrides: [
+      {
+        // Browser: React app and browser tests.
+        files: ["app/**", "test/**", "**/*.browser.test.{ts,tsx}"],
+        env: { browser: true },
+      },
+      {
+        // Cloudflare Workers: Hono server, shared code and React Router SSR-only modules.
+        // oxlint has no Workers env (`worker` means Web Workers), so use the common subset.
+        // Workers-specific globals are covered by `.cloudflare/types` via the type checker.
+        files: ["server/**", "shared/**", "app/**/*.server.*", "app/**/.server/**"],
+        env: { browser: false, "shared-node-browser": true },
+      },
+      {
+        // Shared code that is also bundled into the browser.
+        files: ["shared/auth/client.ts"],
+        env: { browser: true, "shared-node-browser": false },
+      },
+      {
+        // Node: tooling, config files and node tests.
+        files: ["dev/**", "*.config.ts", "**/*.node.test.{ts,tsx}"],
+        env: { browser: false, node: true },
+      },
       {
         files: ["**/*.test.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
         rules: {
