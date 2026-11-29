@@ -12,7 +12,12 @@ import { configureLocalNetwork, configureSourcemapPerEnvironment } from "./dev/v
 
 export default defineConfig((env) => ({
   fmt: {
-    ignorePatterns: ["pnpm-lock.yaml", "**/*/worker-configuration.d.ts", "shared/db/migrations/**"],
+    ignorePatterns: [
+      ".agents/skills/**",
+      "pnpm-lock.yaml",
+      "**/*/worker-configuration.d.ts",
+      "shared/db/migrations/**",
+    ],
     jsdoc: {
       commentLineStrategy: "multiline",
     },
@@ -29,6 +34,15 @@ export default defineConfig((env) => ({
       node: true,
       worker: true,
     },
+
+    ignorePatterns: [
+      ".agents/skills/**",
+
+      // No tsconfig `include` lists this file; `.types/*-env.d.ts` only pulls it in via triple-slash references.
+      // The type-aware checker therefore checks it in an inferred program without `skipLibCheck` and with the DOM lib.
+      // Its Workers globals then clash with DOM and report hundreds of TS2300 "Duplicate identifier" errors.
+      ".types/worker-configuration.d.ts",
+    ],
     jsPlugins: ["vite-plus/oxlint-plugin"],
     categories: {
       correctness: "error",
@@ -37,7 +51,7 @@ export default defineConfig((env) => ({
     },
     options: {
       typeAware: true,
-      typeCheck: false,
+      typeCheck: true,
     },
     plugins: [
       // https://oxc.rs/docs/guide/usage/linter/plugins.html#supported-plugins
@@ -148,16 +162,6 @@ export default defineConfig((env) => ({
     tasks: {
       build: {
         command: "react-router build",
-      },
-
-      check: {
-        command: ["vp check", "tsc -b --noEmit"],
-        dependsOn: ["generate"],
-      },
-
-      "check:fix": {
-        command: ["vp check --fix", "tsc -b --noEmit"],
-        dependsOn: ["generate"],
       },
 
       generate: {
