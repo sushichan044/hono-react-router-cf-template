@@ -176,7 +176,7 @@ export default defineConfig((env) => ({
   run: {
     tasks: {
       dev: {
-        command: ["cf dev"]
+        command: ["cf dev"],
       },
 
       build: {
