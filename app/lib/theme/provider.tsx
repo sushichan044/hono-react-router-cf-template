@@ -16,7 +16,7 @@ export const ThemeProvider: FC<{ children: React.ReactNode }> = ({ children }) =
   // Avoid setting initial value until calculate layout on browser to avoid hydration mismatch
   const [themeConfig, _setThemeConfig] = useState<ThemeConfig>();
   useLayoutEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // oxlint-disable-next-line react-hooks/set-state-in-effect
     _setThemeConfig(getUserThemeConfig("system"));
   }, []);
 

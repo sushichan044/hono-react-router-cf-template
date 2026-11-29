@@ -8,11 +8,11 @@ import { defineConfig } from "drizzle-kit";
 // NOTE: process.env values are only used in production migrations and set via Workers Builds.
 export default defineConfig({
   dbCredentials: {
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    // oxlint-disable-next-line @typescript-eslint/no-non-null-assertion
     accountId: process.env["CLOUDFLARE_ACCOUNT_ID"]!,
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    // oxlint-disable-next-line @typescript-eslint/no-non-null-assertion
     databaseId: process.env["CLOUDFLARE_D1_DATABASE_ID"]!,
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    // oxlint-disable-next-line @typescript-eslint/no-non-null-assertion
     token: process.env["CLOUDFLARE_D1_TOKEN"]!,
   },
   dialect: "sqlite",

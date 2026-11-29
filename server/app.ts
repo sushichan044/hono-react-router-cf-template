@@ -5,7 +5,7 @@ import { languageDetector } from "hono/language";
 import { logger } from "hono/logger";
 import { secureHeaders } from "hono/secure-headers";
 import { createRequestHandler, RouterContextProvider } from "react-router";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// oxlint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore virtual module provided by React Router at build time
 import * as build from "virtual:react-router/server-build";
 

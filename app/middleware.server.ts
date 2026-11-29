@@ -6,7 +6,7 @@ import { authContext } from "./context.server";
 export const requireLogin: MiddlewareFunction<Response> = ({ context }) => {
   const auth = authContext.get(context);
   if (!auth.context) {
-    // eslint-disable-next-line @typescript-eslint/only-throw-error
+    // oxlint-disable-next-line @typescript-eslint/only-throw-error
     throw redirect("/");
   }
 };
