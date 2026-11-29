@@ -126,9 +126,8 @@ export default defineConfig((env) => ({
       },
     }),
 
-    reactRouter(),
-    // we should place cloudflare vite plugin after reactRouter
     env.mode !== "test" && cloudflare({ viteEnvironment: { name: "ssr" } }),
+    reactRouter(),
 
     babel({
       presets: [reactCompilerPreset()],
@@ -176,8 +175,12 @@ export default defineConfig((env) => ({
 
   run: {
     tasks: {
+      dev: {
+        command: ["cf dev"]
+      },
+
       build: {
-        command: "react-router build",
+        command: "cf build",
       },
 
       generate: {
