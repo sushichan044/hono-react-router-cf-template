@@ -5,7 +5,7 @@
   "scripts": {
     "prepare": "node -e \"process.env.CI || process.exit(1)\" || vp run generate:types",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:migrate": "cf d1 migrations apply 15748017-444e-41d1-99fd-d334bc921ba3 --local --dir shared/db/migrations --pattern \"shared/db/migrations/**/migration.sql\"",
     "db:migrate:prod": "drizzle-kit migrate"
   },
   "dependencies": {
@@ -22,7 +22,7 @@
     "react-router": "8.5.2"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.70.1",
+    "@cloudflare/vite-plugin": "2.0.0-rc.7",
     "@iconify/json": "2.2.560",
     "@react-router/dev": "8.5.2",
     "@rolldown/plugin-babel": "^0.3.1",
@@ -37,6 +37,7 @@
     "@vitest/browser-playwright": "catalog:dev",
     "auth": "1.7.27",
     "babel-plugin-react-compiler": "^1.0.0",
+    "cf": "1.0.0-rc.6",
     "drizzle-kit": "1.0.0-rc.5-5935859",
     "fs-fixture": "^2.16.2",
     "playwright": "^1.65.1",
@@ -47,8 +48,7 @@
     "vite-plugin-devtools-json": "1.1.2",
     "vite-plus": "catalog:dev",
     "vitest": "catalog:dev",
-    "vitest-browser-react": "2.3.0",
-    "wrangler": "4.166.0"
+    "vitest-browser-react": "2.3.0"
   },
   "packageManager": "pnpm@12.23.0"
 }

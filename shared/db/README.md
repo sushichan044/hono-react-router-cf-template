@@ -39,9 +39,9 @@ Set `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_D1_DATABASE_ID`, and
 `CLOUDFLARE_D1_TOKEN` in the environment running the command. The token needs D1
 edit permissions. Drizzle Kit tracks applied migrations in `__drizzle_migrations`.
 
-Local development uses Wrangler's local D1 database and `d1_migrations` history.
-The binding, migration directory, and recursive `migrations_pattern` are configured
-in `wrangler.jsonc` so Wrangler can discover Drizzle v3 migration files.
+Local development uses the `cf` CLI's local D1 database and `d1_migrations` history.
+The migration directory and recursive pattern are passed as `--dir` and `--pattern`
+in the `db:migrate` script so `cf` can discover Drizzle v3 migration files.
 
 ```bash
 # Apply migrations to the local development database.

@@ -1,7 +1,7 @@
 /**
  * Drizzle-kit has responsibility to manage production migrations.
  *
- * Local migration is performed by `wrangler d1 migrations apply` command.
+ * Local migration is performed by `cf d1 migrations apply` command.
  */
 import { defineConfig } from "drizzle-kit";
 

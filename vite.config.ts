@@ -14,8 +14,8 @@ export default defineConfig((env) => ({
   fmt: {
     ignorePatterns: [
       ".agents/skills/**",
+      ".cloudflare/types/**",
       "pnpm-lock.yaml",
-      "**/*/worker-configuration.d.ts",
       "shared/db/migrations/**",
     ],
     jsdoc: {
@@ -41,7 +41,7 @@ export default defineConfig((env) => ({
       // No tsconfig `include` lists this file; `.types/*-env.d.ts` only pulls it in via triple-slash references.
       // The type-aware checker therefore checks it in an inferred program without `skipLibCheck` and with the DOM lib.
       // Its Workers globals then clash with DOM and report hundreds of TS2300 "Duplicate identifier" errors.
-      ".types/worker-configuration.d.ts",
+      ".cloudflare/types/index.d.ts",
     ],
     jsPlugins: ["vite-plus/oxlint-plugin"],
     categories: {
@@ -170,10 +170,7 @@ export default defineConfig((env) => ({
       },
 
       "generate:types": {
-        command: [
-          "wrangler types --env-interface CloudflareBindings .types/worker-configuration.d.ts",
-          "react-router typegen",
-        ],
+        command: ["cf workers types", "react-router typegen"],
       },
 
       "generate:auth": {

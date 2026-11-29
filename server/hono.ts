@@ -16,7 +16,7 @@ export function createAPIClient(...args: Parameters<typeof hc>): APIClientForSSR
 export type APIClientFactoryForSSR = (browserHeaders: Headers) => APIClientForSSR;
 
 type HonoConfig = {
-  Bindings: CloudflareBindings;
+  Bindings: Cloudflare.Env;
   Variables: LanguageVariables & {
     auth: BetterAuthServerContext;
     createAPIClientForSSR: APIClientFactoryForSSR;

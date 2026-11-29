@@ -8,6 +8,8 @@
 
 # Cloudflare
 .mf
+.cloudflare/output
+.cloudflare/state
 .wrangler
 .dev.vars*
 .env*
