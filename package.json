@@ -35,7 +35,7 @@
     "auth": "1.7.27",
     "babel-plugin-react-compiler": "^1.0.0",
     "cf": "1.0.0-rc.6",
-    "drizzle-kit": "1.0.0-rc.5-5935859",
+    "drizzle-kit": "1.0.0-rc.6",
     "fs-fixture": "^2.16.2",
     "playwright": "^1.65.1",
     "tailwindcss": "4.3.5",
