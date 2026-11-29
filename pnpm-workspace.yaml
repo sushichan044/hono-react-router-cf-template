@@ -72,8 +72,6 @@ overrides:
   vite@*: catalog:dev
   vitest@*: catalog:dev
 
-patchedDependencies:
-  hono@4: patches/hono@4.13.20.patch
 peerDependencyRules:
   allowAny:
     - vitest

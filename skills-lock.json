@@ -22,6 +22,13 @@
       "skillPath": "skills/durable-objects/SKILL.md",
       "computedHash": "659669f02a6e1b37020b799be0f71e3fecc7b5111f3f406d9f844a0a21994113"
     },
+    "hono": {
+      "source": "honojs/skills",
+      "commit": "e54ce51f6effaeb574ebd2629e89e086e14a2db3",
+      "sourceType": "github",
+      "skillPath": "skills/hono/SKILL.md",
+      "computedHash": "b9aa6ed86fce02216f2f43c4b5c651ba0055f0785a568d84fc446721fc832172"
+    },
     "react-router": {
       "source": "remix-run/react-router",
       "commit": "28d4033123362887f095be4a98b3276f20c53f2b",

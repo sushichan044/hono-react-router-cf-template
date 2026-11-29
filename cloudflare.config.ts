@@ -17,13 +17,6 @@ export default defineConfig({
         name: "hono-react-router-cf-template-db",
         id: "15748017-444e-41d1-99fd-d334bc921ba3",
       }),
-      RATE_LIMITER: bindings.rateLimit({
-        namespace: "1002",
-        simple: {
-          limit: 15,
-          period: 10,
-        },
-      }),
     },
   },
 });

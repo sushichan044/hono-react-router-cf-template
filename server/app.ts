@@ -87,7 +87,8 @@ app.all("*", async (c) => {
   return reactRouterHandler(c.req.raw, rrCtx);
 });
 
-app.onError((err, c) => {
+app.onError((c) => {
+  const err = c.error;
   console.error(err);
 
   if (err instanceof HTTPException) {
