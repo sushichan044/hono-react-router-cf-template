@@ -1,5 +1,7 @@
 import { bindings, defineConfig } from "cf/config";
 
+import { PROD } from "./dev/constants.ts";
+
 export default defineConfig({
   worker: {
     name: "hono-react-router-cf-template",
@@ -15,7 +17,7 @@ export default defineConfig({
     env: {
       DB: bindings.d1({
         name: "hono-react-router-cf-template-db",
-        id: "15748017-444e-41d1-99fd-d334bc921ba3",
+        id: PROD.d1.databaseId,
       }),
     },
   },

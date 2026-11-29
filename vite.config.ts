@@ -8,6 +8,7 @@ import devtoolsJson from "vite-plugin-devtools-json";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 
+import { PROD } from "./dev/constants.ts";
 import { configureLocalNetwork, configureSourcemapPerEnvironment } from "./dev/vite-plugin";
 
 export default defineConfig((env) => ({
@@ -177,15 +178,17 @@ export default defineConfig((env) => ({
     tasks: {
       dev: {
         command: ["cf dev"],
+        dependsOn: ["generate", "setup:db"],
       },
 
       build: {
         command: "cf build",
+        dependsOn: ["generate"],
       },
 
       generate: {
         command: ["echo 'generate completed'"],
-        dependsOn: ["generate:types", "generate:auth"],
+        dependsOn: ["generate:types", "generate:auth", "generate:db"],
       },
 
       "generate:types": {
@@ -201,6 +204,17 @@ export default defineConfig((env) => ({
           input: ["dev/auth.ts", "shared/auth/server.ts", "shared/url.ts", "pnpm-lock.yaml"],
           output: ["shared/db/auth-schema.ts"],
         },
+      },
+
+      "generate:db": {
+        command: ["drizzle-kit generate"],
+        dependsOn: ["generate:auth"],
+      },
+
+      "setup:db": {
+        command: [
+          `cf d1 migrations apply ${PROD.d1.databaseId} --local --dir shared/db/migrations --pattern "shared/db/migrations/**/migration.sql"`,
+        ],
       },
     },
   },

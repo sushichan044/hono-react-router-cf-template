@@ -2,6 +2,7 @@
   "extends": "./tsconfig.base.json",
   "include": [
     ".types/node-env.d.ts",
+    "cloudflare.config.ts",
     "drizzle.config.ts",
     "react-router.config.ts",
     "vite.config.ts",
@@ -16,6 +17,7 @@
     "lib": ["ES2022"],
     "target": "ES2022",
     "module": "ESNext",
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true
   }
 }

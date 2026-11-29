@@ -3,9 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prepare": "node -e \"process.env.CI || process.exit(1)\" || vp run generate:types",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "cf d1 migrations apply 15748017-444e-41d1-99fd-d334bc921ba3 --local --dir shared/db/migrations --pattern \"shared/db/migrations/**/migration.sql\"",
+    "prepare": "node -e \"process.env.CI || process.exit(1)\" || vp run generate",
     "db:migrate:prod": "drizzle-kit migrate"
   },
   "dependencies": {
