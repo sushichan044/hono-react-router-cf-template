@@ -1,6 +1,6 @@
 import { honoFactory } from "../hono";
 
-export const requireAuth = honoFactory.createMiddleware(async (c, next) => {
+export const requireAuth = honoFactory.defineMiddleware(async (c, next) => {
   const auth = c.get("auth");
 
   if (!auth.context) {

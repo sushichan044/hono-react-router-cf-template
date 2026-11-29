@@ -74,6 +74,7 @@ export default defineConfig((env) => ({
       "typescript/ban-ts-comment": "error",
       "typescript/consistent-type-assertions": "error",
       "typescript/consistent-type-imports": "error",
+      "typescript/no-deprecated": "error",
       "typescript/no-misused-promises": "error",
       "typescript/no-explicit-any": "error",
       "typescript/no-unnecessary-type-assertion": "error",
