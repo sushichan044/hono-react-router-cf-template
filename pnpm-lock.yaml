@@ -207,7 +207,7 @@ overrides:
   vitest@*: 5.1.1
 
 patchedDependencies:
-  hono@4: 4b108736b52521a84e82a78d67c4e307a3c47a674466de26b549806774f2b983
+  hono@4: d5bb4797a415da7fd8263d8d76e9f8ba339f8f53c9e40673068747e5fe25ca99
 
 importers:
 
@@ -229,11 +229,11 @@ importers:
         specifier: 1.0.0-rc.5-5935859
         version: 1.0.0-rc.5-5935859(@libsql/client@0.18.0)(valibot@1.4.2(typescript@7.0.2))(zod@4.6.6)
       hono:
-        specifier: 4.13.13
-        version: 4.13.13(patch_hash=4b108736b52521a84e82a78d67c4e307a3c47a674466de26b549806774f2b983)
+        specifier: 4.13.20
+        version: 4.13.20(patch_hash=d5bb4797a415da7fd8263d8d76e9f8ba339f8f53c9e40673068747e5fe25ca99)
       hono-rate-limiter:
         specifier: 0.5.4
-        version: 0.5.4(hono@4.13.13(patch_hash=4b108736b52521a84e82a78d67c4e307a3c47a674466de26b549806774f2b983))
+        version: 0.5.4(hono@4.13.20(patch_hash=d5bb4797a415da7fd8263d8d76e9f8ba339f8f53c9e40673068747e5fe25ca99))
       isbot:
         specifier: 5.2.3
         version: 5.2.3
@@ -3074,8 +3074,8 @@ packages:
       unstorage:
         optional: true
 
-  hono@4.13.13:
-    resolution: {integrity: sha512-CQ46U0ZkAGmbT/4UxdzzGJpacP2IeKgY4a5/tOI9AABbpOMfK739wfDXmv1usCk+3RkKj1hQy4/fjhiwa2xlrA==}
+  hono@4.13.20:
+    resolution: {integrity: sha512-xo6gecEJQ+CjTtOUUbcLHE8CdRKMeF4qITe+DT+OhFnSUmZR/ZBa9XavAfiGh4HlukmlaHFdaK4dz5tkTYFNmA==}
     engines: {node: '>=16.9.0'}
 
   humanize-ms@1.2.1:
@@ -6025,11 +6025,11 @@ snapshots:
       function-bind: 1.1.2
     optional: true
 
-  hono-rate-limiter@0.5.4(hono@4.13.13(patch_hash=4b108736b52521a84e82a78d67c4e307a3c47a674466de26b549806774f2b983)):
+  hono-rate-limiter@0.5.4(hono@4.13.20(patch_hash=d5bb4797a415da7fd8263d8d76e9f8ba339f8f53c9e40673068747e5fe25ca99)):
     dependencies:
-      hono: 4.13.13(patch_hash=4b108736b52521a84e82a78d67c4e307a3c47a674466de26b549806774f2b983)
+      hono: 4.13.20(patch_hash=d5bb4797a415da7fd8263d8d76e9f8ba339f8f53c9e40673068747e5fe25ca99)
 
-  hono@4.13.13(patch_hash=4b108736b52521a84e82a78d67c4e307a3c47a674466de26b549806774f2b983): {}
+  hono@4.13.20(patch_hash=d5bb4797a415da7fd8263d8d76e9f8ba339f8f53c9e40673068747e5fe25ca99): {}
 
   humanize-ms@1.2.1:
     dependencies:
