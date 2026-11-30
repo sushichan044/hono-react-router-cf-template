@@ -11,7 +11,7 @@
     "@better-auth/drizzle-adapter": "1.7.27",
     "@libsql/client": "0.18.0",
     "better-auth": "1.7.27",
-    "drizzle-orm": "1.0.0-rc.5-5935859",
+    "drizzle-orm": "1.0.0-rc.6",
     "hono": "5.0.0-rc.1",
     "isbot": "5.2.3",
     "react": "19.3.1",
