@@ -10,10 +10,10 @@ import { PROD } from "./dev/constants.ts";
 // NOTE: process.env values are only used in production migrations and set via Workers Builds.
 export default defineConfig({
   dbCredentials: {
-    // oxlint-disable-next-line @typescript-eslint/no-non-null-assertion
+    // oxlint-disable-next-line typescript/no-non-null-assertion
     accountId: process.env["CLOUDFLARE_ACCOUNT_ID"]!,
     databaseId: PROD.d1.databaseId,
-    // oxlint-disable-next-line @typescript-eslint/no-non-null-assertion
+    // oxlint-disable-next-line typescript/no-non-null-assertion
     token: process.env["CLOUDFLARE_D1_TOKEN"]!,
   },
   dialect: "sqlite",

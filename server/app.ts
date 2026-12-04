@@ -5,7 +5,7 @@ import { languageDetector } from "hono/language";
 import { logger } from "hono/logger";
 import { secureHeaders } from "hono/secure-headers";
 import { createRequestHandler, RouterContextProvider } from "react-router";
-// oxlint-disable-next-line @typescript-eslint/ban-ts-comment
+// oxlint-disable-next-line typescript/ban-ts-comment, typescript/prefer-ts-expect-error
 // @ts-ignore virtual module provided by React Router at build time
 import * as build from "virtual:react-router/server-build";
 
@@ -78,7 +78,7 @@ app.get("/health", (c) => {
 app.route("/api", apiRoutes);
 
 const reactRouterHandler = createRequestHandler(build, import.meta.env.MODE);
-app.all("*", async (c) => {
+app.all("*", (c) => {
   const rrCtx = new RouterContextProvider();
 
   apiClientFactoryForSSRContext.set(rrCtx, c.get("createAPIClientForSSR"));

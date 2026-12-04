@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-// oxlint-disable-next-line @typescript-eslint/no-empty-function
+// oxlint-disable-next-line typescript/no-empty-function
 const subscribe = () => () => {};
 
 const getSnapshot = () => true;

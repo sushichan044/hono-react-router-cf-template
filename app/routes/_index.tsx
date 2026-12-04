@@ -30,13 +30,11 @@ export default function Home() {
   };
 
   return (
-    <>
-      <section className="overflow-hidden">
-        <h1>Hello</h1>
-        <button disabled={disableLoginButton} onClick={handleSignIn} type="button">
-          Login
-        </button>
-      </section>
-    </>
+    <section className="overflow-hidden">
+      <h1>Hello</h1>
+      <button disabled={disableLoginButton} onClick={handleSignIn} type="button">
+        Login
+      </button>
+    </section>
   );
 }

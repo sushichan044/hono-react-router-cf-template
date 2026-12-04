@@ -8,35 +8,34 @@
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
-    "@better-auth/drizzle-adapter": "1.7.27",
+    "@better-auth/drizzle-adapter": "1.7.28",
     "@libsql/client": "0.18.0",
-    "better-auth": "1.7.27",
+    "better-auth": "1.7.28",
     "drizzle-orm": "1.0.0-rc.5-5935859",
     "hono": "5.0.0-rc.1",
-    "isbot": "5.2.3",
+    "isbot": "5.2.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-router": "8.5.2"
+    "react-router": "8.5.3"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "2.0.0-rc.7",
-    "@iconify/json": "2.2.560",
-    "@react-router/dev": "8.5.2",
-    "@rolldown/plugin-babel": "^0.3.1",
+    "@iconify/json": "2.2.562",
+    "@react-router/dev": "8.5.3",
     "@svgr/core": "8.1.0",
     "@svgr/plugin-jsx": "8.1.0",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "catalog:dev",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@virtual-live-lab/tsconfig": "catalog:dev",
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/browser-playwright": "catalog:dev",
-    "auth": "1.7.27",
-    "babel-plugin-react-compiler": "^1.0.0",
+    "auth": "1.7.28",
     "cf": "1.0.0-rc.6",
     "drizzle-kit": "1.0.0-rc.5-5935859",
     "fs-fixture": "^2.16.2",
+    "oxc-transform-react": "catalog:dev",
     "playwright": "^1.65.1",
     "tailwindcss": "4.3.5",
     "typescript": "catalog:dev",
@@ -47,5 +46,5 @@
     "vitest": "catalog:dev",
     "vitest-browser-react": "2.3.0"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.26.0"
 }

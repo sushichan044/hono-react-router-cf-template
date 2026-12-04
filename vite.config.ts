@@ -1,15 +1,19 @@
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { reactRouter } from "@react-router/dev/vite";
-import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
-import { reactCompilerPreset } from "@vitejs/plugin-react";
+import type { ReactCompilerOptions } from "@vitejs/plugin-react";
+import react from "@vitejs/plugin-react";
 import Icons from "unplugin-icons/vite";
 import devtoolsJson from "vite-plugin-devtools-json";
+import type { Plugin } from "vite-plus";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 
 import { PROD } from "./dev/constants.ts";
 import { configureLocalNetwork, configureSourcemapPerEnvironment } from "./dev/vite-plugin";
+
+const reactCompiler = (compiler: ReactCompilerOptions): Plugin[] =>
+  react({ compiler }).filter((plugin) => plugin.name === "vite:react-compiler");
 
 export default defineConfig((env) => ({
   fmt: {
@@ -42,6 +46,7 @@ export default defineConfig((env) => ({
       correctness: "error",
       nursery: "error",
       perf: "error",
+      pedantic: "error",
     },
     options: {
       typeAware: true,
@@ -61,28 +66,39 @@ export default defineConfig((env) => ({
       "promise",
       "vitest",
       "react",
+      "jsx-a11y",
     ],
     rules: {
-      "import/consistent-type-specifier-style": "error",
+      eqeqeq: ["error", "always", { null: "ignore" }],
+      "max-lines-per-function": "off",
+      "no-inline-comments": "off",
+
       "typescript/array-type": ["error", { default: "array-simple" }],
-      "typescript/ban-ts-comment": "error",
       "typescript/consistent-type-assertions": "error",
       "typescript/consistent-type-imports": "error",
-      "typescript/no-deprecated": "error",
-      "typescript/no-misused-promises": "error",
       "typescript/no-explicit-any": "error",
       "typescript/no-unnecessary-type-assertion": "error",
       "typescript/no-unnecessary-type-conversion": "error",
-      "typescript/no-unsafe-call": "error",
       "typescript/non-nullable-type-assertion-style": "error",
-      "node/no-path-concat": "error",
+      "typescript/only-throw-error": [
+        "error",
+        {
+          allow: [
+            { from: "lib", name: "Response" },
+            { from: "package", name: "DataWithResponseInit", package: "react-router" },
+          ],
+        },
+      ],
+      "typescript/prefer-readonly-parameter-types": "off",
+
       "unicorn/custom-error-definition": "error",
       "unicorn/switch-case-braces": "error",
-      "typescript/switch-exhaustiveness-check": "error",
-      "oxc/branches-sharing-code": "error",
-      "unicorn/consistent-assert": "error",
-      "typescript/no-confusing-void-expression": "error",
-      "unicorn/prefer-date-now": "error",
+
+      "import/consistent-type-specifier-style": "error",
+      "import/max-dependencies": "off",
+
+      "node/no-path-concat": "error",
+
       "vite-plus/prefer-vite-plus-imports": "error",
     },
     overrides: [
@@ -129,10 +145,10 @@ export default defineConfig((env) => ({
 
     env.mode !== "test" && cloudflare({ viteEnvironment: { name: "ssr" } }),
     reactRouter(),
-
-    babel({
-      presets: [reactCompilerPreset()],
+    reactCompiler({
+      panicThreshold: env.command === "build" ? "critical_errors" : "none",
     }),
+
     Icons({
       compiler: "jsx",
       jsx: "react",
@@ -152,7 +168,7 @@ export default defineConfig((env) => ({
           server: {
             deps: {
               // Better Auth telemetry imports ESM files with directory specifiers.
-              inline: ["better-auth", /@better-auth\//, /@opentelemetry\//],
+              inline: ["better-auth", /@better-auth\//u, /@opentelemetry\//u],
             },
           },
         },
@@ -200,10 +216,6 @@ export default defineConfig((env) => ({
           "auth generate --config dev/auth.ts --output shared/db/auth-schema.ts -y",
           "vp check --fix shared/db/auth-schema.ts",
         ],
-        cache: {
-          input: ["dev/auth.ts", "shared/auth/server.ts", "shared/url.ts", "pnpm-lock.yaml"],
-          output: ["shared/db/auth-schema.ts"],
-        },
       },
 
       "generate:db": {

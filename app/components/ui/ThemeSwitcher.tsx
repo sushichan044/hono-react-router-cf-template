@@ -24,7 +24,7 @@ export const ThemeSwitcher: FC = () => {
       className="flex gap-0.5 rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800"
       onValueChange={(value) => {
         if (value.length > 0) {
-          // oxlint-disable-next-line @typescript-eslint/no-non-null-assertion
+          // oxlint-disable-next-line typescript/no-non-null-assertion
           setThemeConfig(value[0]!);
         }
       }}

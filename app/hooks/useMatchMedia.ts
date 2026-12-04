@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 export const useMatchMedia = (query: string, fallback = false) => {
-  const mediaQueryList = typeof window !== "undefined" ? window.matchMedia(query) : null;
+  const mediaQueryList = typeof window === "undefined" ? null : window.matchMedia(query);
 
   return useSyncExternalStore(
     (tryRender) => {
