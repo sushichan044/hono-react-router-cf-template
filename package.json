@@ -33,7 +33,7 @@
     "@vitest/browser-playwright": "catalog:dev",
     "auth": "1.7.28",
     "cf": "1.0.0-rc.6",
-    "drizzle-kit": "1.0.0-rc.5-5935859",
+    "drizzle-kit": "1.0.0-rc.6",
     "fs-fixture": "^2.16.2",
     "oxc-transform-react": "catalog:dev",
     "playwright": "^1.65.1",
