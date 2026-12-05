@@ -85,6 +85,7 @@ export default defineConfig((env) => ({
         {
           allow: [
             { from: "lib", name: "Response" },
+            { from: "file", name: "Response" },
             { from: "package", name: "DataWithResponseInit", package: "react-router" },
           ],
         },
