@@ -51,3 +51,8 @@ permissions:
     skills: true
   fs-fixture:
     skills: true
+
+skills:
+  dirs:
+    - .agents/skills
+    - .claude/skills
