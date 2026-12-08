@@ -26,19 +26,13 @@ Docs are local at `node_modules/vite-plus/docs` or online at <https://viteplus.d
 ## Overview
 
 - `app/`: React Router Frontend
-  - Since we are using React Compiler, we don't need to write `useMemo`, `uesCallback`, `memo` by myself.
+  - Using React Compiler, usually no need to write `useMemo`, `uesCallback`, `memo`.
   - See `app/app.css` for TailwindCSS setup.
-  - Using Base UI as a headless component library. See base-ui skill for details.
+  - Using `base-ui` as a headless component library.
   - Use tailwindcss skill for TailwindCSS v4 advanced features.
 - `shared/`: Better Auth, Drizzle ORM
-  - Use better-auth MCP to access knowledge about Better Auth.
-- `server/`: Hono API Server
-
-### Connecting React Router and Hono
-
-Hono is serving the React Router app by using `createRequestHandler` from `react-router`. See `server/app.ts` for details.
-
-We passing values from Hono to React Router loader/actions via React Router's context. See `app/context.server.ts` and `server/app.ts` for details.
+  - Use proper skills for them.
+- `server/`: Hono Server
 
 ## Preferences
 
