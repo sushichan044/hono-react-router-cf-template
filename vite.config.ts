@@ -195,7 +195,7 @@ export default defineConfig((env) => ({
     tasks: {
       dev: {
         command: ["cf dev"],
-        dependsOn: ["generate", "setup:db"],
+        dependsOn: ["generate", "db:migrate:local"],
       },
 
       build: {
@@ -229,9 +229,15 @@ export default defineConfig((env) => ({
         dependsOn: ["generate:auth"],
       },
 
-      "setup:db": {
+      "db:migrate": {
         command: [
           `cf d1 migrations apply ${PROD.d1.databaseId} --local --dir shared/db/migrations --pattern "shared/db/migrations/**/migration.sql"`,
+        ],
+      },
+
+      "db:migrate:prod": {
+        command: [
+          `cf d1 migrations apply ${PROD.d1.databaseId} --dir shared/db/migrations --pattern "shared/db/migrations/**/migration.sql"`,
         ],
       },
     },
