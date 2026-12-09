@@ -7,6 +7,7 @@ catalogs:
   dev:
     "@types/node": 26.6.11
     "@virtual-live-lab/tsconfig": 2.1.23
+    knip: 6.55.0
     oxc-transform-react: 0.158.0
     typescript: 7.0.2
     vite-plus: 1.10.0
@@ -40,6 +41,29 @@ minimumReleaseAgeExclude:
   - "@yuku-toolchain/win32-arm64@0.30.1"
   - "@yuku-toolchain/win32-x64@0.30.1"
   - yuku@0.30.1
+  - "@oxc-resolver/binding-android-arm-eabi@11.25.0"
+  - "@oxc-resolver/binding-android-arm64@11.25.0"
+  - "@oxc-resolver/binding-darwin-arm64@11.25.0"
+  - "@oxc-resolver/binding-darwin-x64@11.25.0"
+  - "@oxc-resolver/binding-freebsd-x64@11.25.0"
+  - "@oxc-resolver/binding-linux-arm-gnueabihf@11.25.0"
+  - "@oxc-resolver/binding-linux-arm-musleabihf@11.25.0"
+  - "@oxc-resolver/binding-linux-arm64-gnu@11.25.0"
+  - "@oxc-resolver/binding-linux-arm64-musl@11.25.0"
+  - "@oxc-resolver/binding-linux-ppc64-gnu@11.25.0"
+  - "@oxc-resolver/binding-linux-riscv64-gnu@11.25.0"
+  - "@oxc-resolver/binding-linux-riscv64-musl@11.25.0"
+  - "@oxc-resolver/binding-linux-s390x-gnu@11.25.0"
+  - "@oxc-resolver/binding-linux-x64-gnu@11.25.0"
+  - "@oxc-resolver/binding-linux-x64-musl@11.25.0"
+  - "@oxc-resolver/binding-openharmony-arm64@11.25.0"
+  - "@oxc-resolver/binding-wasm32-wasi@11.25.0"
+  - "@oxc-resolver/binding-win32-arm64-msvc@11.25.0"
+  - "@oxc-resolver/binding-win32-x64-msvc@11.25.0"
+  - get-tsconfig@4.14.6
+  - globster@1.0.1
+  - knip@6.55.0
+  - oxc-resolver@11.25.0
 
 blockExoticSubdeps: true
 

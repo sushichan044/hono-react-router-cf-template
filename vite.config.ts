@@ -203,6 +203,11 @@ export default defineConfig((env) => ({
         dependsOn: ["generate"],
       },
 
+      knip: {
+        command: "knip",
+        dependsOn: ["generate:types"],
+      },
+
       generate: {
         command: ["echo 'generate completed'"],
         dependsOn: ["generate:types", "generate:auth", "generate:db"],
