@@ -144,7 +144,7 @@ export default defineConfig((env) => ({
       },
     }),
 
-    env.mode !== "test" && cloudflare({ viteEnvironment: { name: "ssr" } }),
+    env.mode !== "test" && cloudflare(),
     reactRouter(),
     reactCompiler({
       panicThreshold: env.command === "build" ? "critical_errors" : "none",
