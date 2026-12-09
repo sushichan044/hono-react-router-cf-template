@@ -34,4 +34,19 @@ jobs:
 
       - run: vp check
 
-      - run: vp test
+      - run: vp test --project node
+
+  browser:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 10
+    container:
+      # Playwright image matching the `playwright` package version, with browsers preinstalled.
+      image: mcr.microsoft.com/playwright:v1.65.2-resolute
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-env
+
+      - run: vp test --project browser
