@@ -57,3 +57,6 @@ skills:
   dirs:
     - .agents/skills
     - .claude/skills
+
+patchedDependencies:
+  react-router: patches/react-router.patch
