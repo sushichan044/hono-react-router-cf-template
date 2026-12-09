@@ -1,7 +1,6 @@
 import { cors } from "hono/cors";
 import { csrf } from "hono/csrf";
 import { HTTPException } from "hono/http-exception";
-import { languageDetector } from "hono/language";
 import { logger } from "hono/logger";
 import { secureHeaders } from "hono/secure-headers";
 import { createRequestHandler, RouterContextProvider } from "react-router";
@@ -36,13 +35,6 @@ app.use(
   }),
   csrf({
     origin: [localOrigin, prodOrigin],
-  }),
-  languageDetector({
-    caches: false,
-    fallbackLanguage: "ja",
-    // using cookie breaks behavior of better-auth session management
-    order: ["header", "path", "querystring"],
-    supportedLanguages: ["en", "ja"],
   }),
 
   async (c, next) => {
