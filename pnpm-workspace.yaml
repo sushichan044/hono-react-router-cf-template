@@ -5,7 +5,7 @@ allowBuilds:
 
 catalogs:
   dev:
-    "@types/node": 26.6.11
+    "@types/node": 26.6.12
     "@virtual-live-lab/tsconfig": 2.1.23
     knip: 6.55.0
     oxc-transform-react: 0.158.0
