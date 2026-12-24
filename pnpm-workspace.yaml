@@ -6,7 +6,7 @@ catalogs:
   dev:
     "@types/node": 26.6.12
     "@virtual-live-lab/tsconfig": 2.1.23
-    knip: 6.56.0
+    knip: 6.56.2
     oxc-transform-react: 0.163.0
     typescript: 7.0.2
     vite-plus: 1.11.1
