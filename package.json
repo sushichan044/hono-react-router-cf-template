@@ -18,9 +18,9 @@
     "react-router": "8.5.4"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "2.0.3",
-    "@iconify/json": "2.2.569",
-    "@react-router/dev": "8.5.4",
+    "@cloudflare/vite-plugin": "2.2.0",
+    "@iconify/json": "2.2.570",
+    "@react-router/dev": "8.5.5",
     "@svgr/core": "8.1.0",
     "@svgr/plugin-jsx": "8.1.0",
     "@tailwindcss/vite": "4.3.5",
@@ -36,7 +36,7 @@
     "fs-fixture": "^2.16.2",
     "knip": "catalog:dev",
     "oxc-transform-react": "catalog:dev",
-    "playwright": "^1.66.0",
+    "playwright": "^1.66.1",
     "tailwindcss": "4.3.5",
     "typescript": "catalog:dev",
     "unplugin-icons": "24.0.1",
